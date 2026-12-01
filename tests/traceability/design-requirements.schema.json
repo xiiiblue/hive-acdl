@@ -51,10 +51,10 @@
             "type": "array",
             "items": { "$ref": "#/$defs/verification" }
           },
-          "issues": {
+          "bugs": {
             "type": "array",
             "uniqueItems": true,
-            "items": { "type": "string", "pattern": "^ISSUE-[0-9]{6}$" }
+            "items": { "type": "string", "pattern": "^BUG-[0-9]{6}$" }
           }
         }
       }

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { extractIssueRows, splitMarkdownRow } from './governance/issue-registry.mjs';
+import { extractBugRows, splitMarkdownRow } from './governance/bug-registry.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const manifestPath = resolve(repositoryRoot, 'tests/traceability/design-requirements.json');
@@ -87,64 +87,64 @@ function referencedAclIds(content) {
   return [...content.matchAll(/`(ACL-\d{6})`/gu)].map((match) => match[1]);
 }
 
-function referencedIssueIds(content) {
-  return [...content.matchAll(/ISSUE-\d{6}/gu)].map((match) => match[0]);
+function referencedBugIds(content) {
+  return [...content.matchAll(/BUG-\d{6}/gu)].map((match) => match[0]);
 }
 
 function sameIds(left, right) {
   return JSON.stringify([...new Set(left)].sort()) === JSON.stringify([...new Set(right)].sort());
 }
 
-export function validateIssueAclRelations({ aclDocuments, issueRegistry, loopRegistry }) {
+export function validateBugAclRelations({ aclDocuments, bugRegistry, loopRegistry }) {
   const errors = [];
-  const issueDefinitions = new Map();
-  const allowedIssueStatuses = new Set([
+  const bugDefinitions = new Map();
+  const allowedBugStatuses = new Set([
     'Reported', 'Triage', 'Ready', 'In Progress', 'Verification', 'Closed', 'Not Planned', 'Duplicate',
   ]);
-  for (const line of issueRegistry.split('\n')) {
+  for (const line of bugRegistry.split('\n')) {
     const cells = splitMarkdownRow(line);
-    if (cells?.[0] === '问题编号' && (!cells.includes('状态') || !cells.includes('外部Issue') || !cells.includes('处理ACL'))) {
-      errors.push('ISSUE台账必须包含状态、外部Issue和处理ACL列');
+    if (cells?.[0] === '缺陷编号' && (!cells.includes('状态') || !cells.includes('外部Issue') || !cells.includes('处理ACL'))) {
+      errors.push('BUG台账必须包含状态、外部Issue和处理ACL列');
     }
   }
 
-  const issueRows = extractIssueRows(issueRegistry);
+  const bugRows = extractBugRows(bugRegistry);
   const externalIssues = new Map();
-  for (const issue of issueRows) {
-    const definitions = issueDefinitions.get(issue.id) ?? [];
-    definitions.push(issue);
-    issueDefinitions.set(issue.id, definitions);
-    if (!allowedIssueStatuses.has(issue.status)) errors.push(`${issue.id}使用未知状态：${issue.status}`);
-    if (!/^S[0-3]$/u.test(issue.severity ?? '')) errors.push(`${issue.id}使用未知严重级别：${issue.severity}`);
-    if (issue.external === null) {
-      errors.push(`${issue.id}缺少外部Issue列`);
-    } else if (issue.external !== '—') {
-      const match = issue.external.match(/^\[#(\d+)\]\(https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/(\d+)\)$/u);
+  for (const bug of bugRows) {
+    const definitions = bugDefinitions.get(bug.id) ?? [];
+    definitions.push(bug);
+    bugDefinitions.set(bug.id, definitions);
+    if (!allowedBugStatuses.has(bug.status)) errors.push(`${bug.id}使用未知状态：${bug.status}`);
+    if (!/^S[0-3]$/u.test(bug.severity ?? '')) errors.push(`${bug.id}使用未知严重级别：${bug.severity}`);
+    if (bug.external === null) {
+      errors.push(`${bug.id}缺少外部Issue列`);
+    } else if (bug.external !== '—') {
+      const match = bug.external.match(/^\[#(\d+)\]\(https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/(\d+)\)$/u);
       if (match === null || match[1] !== match[2]) {
-        errors.push(`${issue.id}的外部Issue列格式无效`);
+        errors.push(`${bug.id}的外部Issue列格式无效`);
       } else {
-        const definitions = externalIssues.get(issue.external) ?? [];
-        definitions.push(issue.id);
-        externalIssues.set(issue.external, definitions);
+        const definitions = externalIssues.get(bug.external) ?? [];
+        definitions.push(bug.id);
+        externalIssues.set(bug.external, definitions);
       }
     }
-    const aclIds = referencedAclIds(issue.processing);
-    pushDuplicateErrors(aclIds, `${issue.id}的处理ACL`, errors);
-    if (issue.processing !== '—' && aclIds.length === 0) errors.push(`${issue.id}的处理ACL列格式无效`);
+    const aclIds = referencedAclIds(bug.processing);
+    pushDuplicateErrors(aclIds, `${bug.id}的处理ACL`, errors);
+    if (bug.processing !== '—' && aclIds.length === 0) errors.push(`${bug.id}的处理ACL列格式无效`);
   }
-  for (const [issueId, definitions] of issueDefinitions) {
-    if (definitions.length !== 1) errors.push(`${issueId}在ISSUE台账中定义${definitions.length}次`);
+  for (const [bugId, definitions] of bugDefinitions) {
+    if (definitions.length !== 1) errors.push(`${bugId}在BUG台账中定义${definitions.length}次`);
   }
-  for (const [external, issueIds] of externalIssues) {
-    if (issueIds.length > 1) errors.push(`${external}被多个本地Issue关联：${issueIds.join('、')}`);
+  for (const [external, bugIds] of externalIssues) {
+    if (bugIds.length > 1) errors.push(`${external}被多个本地BUG关联：${bugIds.join('、')}`);
   }
-  const issueNumbers = issueRows.map(({ id }) => Number(id.slice(-6)));
-  for (const [index, number] of issueNumbers.entries()) {
-    if (number !== index + 1) errors.push(`ISSUE台账编号不连续：第${index + 1}项是ISSUE-${String(number).padStart(6, '0')}`);
+  const bugNumbers = bugRows.map(({ id }) => Number(id.slice(-6)));
+  for (const [index, number] of bugNumbers.entries()) {
+    if (number !== index + 1) errors.push(`BUG台账编号不连续：第${index + 1}项是BUG-${String(number).padStart(6, '0')}`);
   }
-  const nextHint = issueRegistry.match(/下一项问题使用`ISSUE-(\d{6})`/u)?.[1];
-  const expectedNext = String(issueRows.length + 1).padStart(6, '0');
-  if (nextHint !== expectedNext) errors.push(`ISSUE台账下一编号提示应为ISSUE-${expectedNext}`);
+  const nextHint = bugRegistry.match(/下一项缺陷使用`BUG-(\d{6})`/u)?.[1];
+  const expectedNext = String(bugRows.length + 1).padStart(6, '0');
+  if (nextHint !== expectedNext) errors.push(`BUG台账下一编号提示应为BUG-${expectedNext}`);
 
   const registeredAcls = new Map();
   let aclSourceColumn = null;
@@ -167,28 +167,28 @@ export function validateIssueAclRelations({ aclDocuments, issueRegistry, loopReg
   }
 
   for (const [aclId, source] of registeredAcls) {
-    const issueIds = referencedIssueIds(source);
-    pushDuplicateErrors(issueIds, `${aclId}工作来源中的Issue`, errors);
-    for (const issueId of issueIds) {
-      const definition = issueDefinitions.get(issueId)?.[0];
+    const bugIds = referencedBugIds(source);
+    pushDuplicateErrors(bugIds, `${aclId}工作来源中的BUG`, errors);
+    for (const bugId of bugIds) {
+      const definition = bugDefinitions.get(bugId)?.[0];
       if (definition === undefined) {
-        errors.push(`${aclId}引用未定义Issue：${issueId}`);
-      } else if (!new RegExp(`\\[[^\\]]*${issueId}[^\\]]*\\]\\([^)]+\\)`, 'u').test(source)) {
-        errors.push(`${aclId}的Issue工作来源必须使用链接：${issueId}`);
+        errors.push(`${aclId}引用未定义BUG：${bugId}`);
+      } else if (!new RegExp(`\\[[^\\]]*${bugId}[^\\]]*\\]\\([^)]+\\)`, 'u').test(source)) {
+        errors.push(`${aclId}的BUG工作来源必须使用链接：${bugId}`);
       } else if (!referencedAclIds(definition.processing).includes(aclId)) {
-        errors.push(`${aclId}引用${issueId}，但ISSUE台账没有反向链接`);
+        errors.push(`${aclId}引用${bugId}，但BUG台账没有反向链接`);
       }
     }
   }
 
-  for (const [issueId, definitions] of issueDefinitions) {
+  for (const [bugId, definitions] of bugDefinitions) {
     if (definitions.length !== 1) continue;
     for (const aclId of referencedAclIds(definitions[0].processing)) {
       const source = registeredAcls.get(aclId);
       if (source === undefined) {
-        errors.push(`${issueId}引用未登记ACL：${aclId}`);
-      } else if (!referencedIssueIds(source).includes(issueId)) {
-        errors.push(`${issueId}引用${aclId}，但ACL工作来源没有反向链接`);
+        errors.push(`${bugId}引用未登记ACL：${aclId}`);
+      } else if (!referencedBugIds(source).includes(bugId)) {
+        errors.push(`${bugId}引用${aclId}，但ACL工作来源没有反向链接`);
       }
     }
   }
@@ -196,11 +196,11 @@ export function validateIssueAclRelations({ aclDocuments, issueRegistry, loopReg
   for (const document of aclDocuments) {
     const aclId = document.path.match(/ACL-\d{6}/u)?.[0];
     if (aclId === undefined || !registeredAcls.has(aclId)) continue;
-    const expected = referencedIssueIds(registeredAcls.get(aclId));
+    const expected = referencedBugIds(registeredAcls.get(aclId));
     const source = document.content.match(/^> 工作来源：(.+)$/mu)?.[1];
-    const actual = referencedIssueIds(source ?? '');
+    const actual = referencedBugIds(source ?? '');
     if ((expected.length > 0 || actual.length > 0) && !sameIds(expected, actual)) {
-      errors.push(`${document.path}的工作来源与Loop登记表中的Issue不一致`);
+      errors.push(`${document.path}的工作来源与Loop登记表中的BUG不一致`);
     }
   }
   return errors;
@@ -223,15 +223,15 @@ export function validateTraceability(manifest, { root = repositoryRoot } = {}) {
   }
 
   const loopRegistry = readFileSync(resolve(root, 'docs/03-实施/ACL/README.md'), 'utf8');
-  const issueRegistry = readFileSync(resolve(root, 'docs/03-实施/ISSUE/README.md'), 'utf8');
-  errors.push(...validateIssueAclRelations({
+  const bugRegistry = readFileSync(resolve(root, 'docs/01-需求与缺陷/BUG/README.md'), 'utf8');
+  errors.push(...validateBugAclRelations({
     aclDocuments: listMarkdownFiles(resolve(root, 'docs/03-实施/ACL')).map((path) => ({
       content: readFileSync(path, 'utf8'), path: relative(root, path).replaceAll('\\', '/'),
     })),
-    issueRegistry,
+    bugRegistry,
     loopRegistry,
   }));
-  const requirementRegistry = readFileSync(resolve(root, 'docs/01-需求/README.md'), 'utf8');
+  const requirementRegistry = readFileSync(resolve(root, 'docs/01-需求与缺陷/REQ/README.md'), 'utf8');
   const topicIds = manifest.topics.map((topic) => topic.id);
   pushDuplicateErrors(topicIds, '主题ID', errors);
   for (const [index, topic] of manifest.topics.entries()) {
@@ -272,7 +272,7 @@ export function validateTraceability(manifest, { root = repositoryRoot } = {}) {
   for (const [index, requirement] of manifest.requirements.entries()) {
     const label = `requirements[${index}]`;
     pushUnknownPropertyErrors(requirement, new Set([
-      'id', 'source', 'definitionDigest', 'origin', 'topics', 'directVerification', 'issues',
+      'id', 'source', 'definitionDigest', 'origin', 'topics', 'directVerification', 'bugs',
     ]), label, errors);
     if (!/^(?:PRD|DOM|ARCH|SEC)-\d{3}$/.test(requirement.id ?? '')) errors.push(`${label}.id格式错误`);
     const entries = definitions.get(requirement.id) ?? [];
@@ -326,9 +326,9 @@ export function validateTraceability(manifest, { root = repositoryRoot } = {}) {
       }
     }
 
-    const issues = Array.isArray(requirement.issues) ? requirement.issues : [];
-    pushDuplicateErrors(issues, `${requirement.id}.issues`, errors);
-    for (const issue of issues) if (!issueRegistry.includes(`|${issue}|`)) errors.push(`${requirement.id}引用未登记Issue：${issue}`);
+    const bugs = Array.isArray(requirement.bugs) ? requirement.bugs : [];
+    pushDuplicateErrors(bugs, `${requirement.id}.bugs`, errors);
+    for (const bug of bugs) if (!bugRegistry.includes(`|${bug}|`)) errors.push(`${requirement.id}引用未登记BUG：${bug}`);
   }
   for (const id of definitions.keys()) if (!ledgerSet.has(id)) errors.push(`当前稳定设计要求没有进入账本：${id}`);
   for (const id of ledgerSet) if (!definitions.has(id)) errors.push(`账本引用未定义稳定设计要求：${id}`);
@@ -357,7 +357,7 @@ export function renderGeneratedTraceability(manifest) {
     const coverage = [direct > 0 ? `${direct}项直接验证` : '', supporting > 0 ? `${supporting}项支持性验证` : ''].filter(Boolean).join('、');
     lines.push(`|${topic.title}|${formatRequirements(requirements.map(({ id }) => id))}|${coverage}|`);
   }
-  lines.push('', '## 3.逐项查找来源和验证', '', '|稳定设计要求|定义来源|产生原因|验证关系|验证入口|当前Issue|', '|---|---|---|---|---|---|');
+  lines.push('', '## 3.逐项查找来源和验证', '', '|稳定设计要求|定义来源|产生原因|验证关系|验证入口|当前BUG|', '|---|---|---|---|---|---|');
   const methodLabels = { test: '测试', inspection: '检查', analysis: '分析', demonstration: '实机或记录' };
   const coverageLabels = { direct: '直接', supporting: '支持性' };
   for (const requirement of manifest.requirements) {
@@ -373,8 +373,8 @@ export function renderGeneratedTraceability(manifest) {
     ])]
       .map((path) => relativePathLink(path)).join('、');
     const origin = requirement.origin === 'pre-req-process' ? '现行REQ流程前基线' : `\`${requirement.origin}\``;
-    const issues = (requirement.issues ?? []).map((issue) => relativePathLink('docs/03-实施/ISSUE/README.md', issue)).join('、') || '—';
-    lines.push(`|\`${requirement.id}\`|${relativePathLink(requirement.source, '定义正文')}|${origin}|${relations}|${references}|${issues}|`);
+    const bugs = (requirement.bugs ?? []).map((bug) => relativePathLink('docs/01-需求与缺陷/BUG/README.md', bug)).join('、') || '—';
+    lines.push(`|\`${requirement.id}\`|${relativePathLink(requirement.source, '定义正文')}|${origin}|${relations}|${references}|${bugs}|`);
   }
   lines.push('', generatedEnd);
   return lines.join('\n');
@@ -408,7 +408,7 @@ export function buildTraceabilityDocument() {
 export function checkTraceability() {
   const result = buildTraceabilityDocument();
   if (result.changed) {
-    throw new Error('设计要求追踪Markdown与账本不一致，请运行pnpm trace:render');
+    throw new Error('设计要求追踪Markdown与账本不一致，请运行npm run trace:render');
   }
   return {
     directCount: result.directCount,

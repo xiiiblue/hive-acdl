@@ -23,9 +23,9 @@ export function createDemo(root = project) {
   const put = (path, content) => { mkdirSync(dirname(resolve(target, path)), { recursive: true }); writeFileSync(resolve(target, path), content); };
   const design = 'docs/02-设计/01-系统设计/SYS-001-合成导出示例.md';
   const requirement = '**SEC-001**：合成导出函数只返回当前示例用户拥有的记录。';
-  put('docs/01-需求/REQ-000001-合成导出示例.md', '# REQ-000001：合成导出示例\n\n> 文档状态：Review\n>\n> 责任角色：Director\n\n目标：演示按示例用户筛选记录，并用测试验证不包含其他示例用户记录。\n\n范围仅为纯函数教学，不包含账号认证、数据库、接口或正式业务验收。\n');
-  put('docs/01-需求/README.md', '# 需求登记表\n\n|需求编号|状态|摘要|\n|---|---|---|\n|`REQ-000001`|Review|[合成导出示例](REQ-000001-合成导出示例.md)|\n');
-  put(design, '# SYS-001：合成导出示例\n\n> 文档状态：Review\n>\n> 责任角色：Director\n\n来源：[REQ-000001](../../01-需求/REQ-000001-合成导出示例.md)。\n\n'+requirement+'\n\n## 实现范围\n\n实现是内存纯函数，调用者传入示例用户与合成数据，不提供生产身份认证。\n');
+  put('docs/01-需求与缺陷/REQ/REQ-000001-合成导出示例.md', '# REQ-000001：合成导出示例\n\n> 文档状态：Review\n>\n> 责任角色：Director\n\n目标：演示按示例用户筛选记录，并用测试验证不包含其他示例用户记录。\n\n范围仅为纯函数教学，不包含账号认证、数据库、接口或正式业务验收。\n');
+  put('docs/01-需求与缺陷/REQ/README.md', '# 需求登记表\n\n|需求编号|状态|摘要|\n|---|---|---|\n|`REQ-000001`|Review|[合成导出示例](REQ-000001-合成导出示例.md)|\n');
+  put(design, '# SYS-001：合成导出示例\n\n> 文档状态：Review\n>\n> 责任角色：Director\n\n来源：[REQ-000001](../../01-需求与缺陷/REQ/REQ-000001-合成导出示例.md)。\n\n'+requirement+'\n\n## 实现范围\n\n实现是内存纯函数，调用者传入示例用户与合成数据，不提供生产身份认证。\n');
   put('docs/02-设计/01-系统设计/README.md', '# 系统设计\n\n[SYS-001：合成导出示例](SYS-001-合成导出示例.md)\n');
   put('src/export-demo.mjs', 'export function visibleRecords(user, records) {\n  return records.filter(record => record.owner === user);\n}\n');
   put('tests/export-demo.test.mjs', `import test from 'node:test';
@@ -42,7 +42,7 @@ import { visibleRecords } from '../src/export-demo.mjs';
   const manifest = { $schema: './design-requirements.schema.json', schemaVersion: 2,
     topics: [{ id: 'demo-export', title: '合成导出', supportingVerification: [{ method: 'test', references: ['tests/export-demo.test.mjs'] }] }],
     requirements: [{ id: 'SEC-001', source: design, definitionDigest: definitionDigest(requirement),
-      origin: 'REQ-000001', topics: ['demo-export'], directVerification: [{ method: 'test', references: ['tests/export-demo.test.mjs'] }], issues: [] }] };
+      origin: 'REQ-000001', topics: ['demo-export'], directVerification: [{ method: 'test', references: ['tests/export-demo.test.mjs'] }], bugs: [] }] };
   put('tests/traceability/design-requirements.json', JSON.stringify(manifest, null, 2)+'\n');
   const commands = [
     ['--test', 'tests/export-demo.test.mjs'],

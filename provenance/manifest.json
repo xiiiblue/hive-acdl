@@ -1,13 +1,13 @@
 {
   "sourceRepository": "xiiiblue/hive-os",
-  "sourceCommit": "eaa4f4dc55481f12804b206c62d221c7b9c8084f",
+  "sourceCommit": "8fca7bb4851924142dda8dfd83bfda3fa604889b",
   "sourceBranch": "main",
   "sourceWorkingTree": "fixed committed Git objects only",
   "licenseFilesAtRoot": [],
   "entries": [
     {
       "source": "docs/00-规范/STD-001-文档治理与写作规范.md",
-      "sourceSha256": "e0d4388fbead7e03b953d954bd01b1583964d2d1306af6b8de30521b8b5b15a5",
+      "sourceSha256": "8d04f5f7ccfa2c88bf129f7bef4ae384ac426731f2388bfd901478c285d28176",
       "targets": [
         "docs/00-规范/STD-001-文档治理与写作规范.md"
       ],
@@ -15,11 +15,11 @@
     },
     {
       "source": "docs/00-规范/STD-002-变更分级与协作流程.md",
-      "sourceSha256": "b25cb1506a9896f7bdd6739eb591ee7dbf61aec1831de8418d039b3d0f448765",
+      "sourceSha256": "02b45a86663cb6b3d89055f19b51530a7fb368694f4881358aefdba53b839c26",
       "targets": [
         "docs/00-规范/STD-002-变更分级与协作流程.md"
       ],
-      "changes": "合并原STD-003、STD-004与STD-008并新增改动分级速查与正反例；文档状态置为Review；命令改为项目配置"
+      "changes": "明确REQ（改预期）与BUG（修现实）平级互斥、外部平台为收件箱、纯工程维护不另设第三待办表；文档状态置为Review"
     },
     {
       "source": "docs/00-规范/STD-003-代码工程与安全底线.md",
@@ -31,7 +31,7 @@
     },
     {
       "source": "docs/00-规范/STD-004-Git协作与开发验证.md",
-      "sourceSha256": "488f6e785b7eb4b2828f73b19d2b499e4ad1019029fc41c17efa1370c7e0f08e",
+      "sourceSha256": "edd736d0b3043c968b8a681cd16f0c06c94c4fc5b0ca1062f4d0184c9868ebe0",
       "targets": [
         "docs/00-规范/STD-004-Git协作与开发验证.md"
       ],
@@ -46,16 +46,16 @@
       "changes": "精简原STD-009通用版本与镜像发布规则；文档状态置为Review；移除不存在的私有版本总览与机台链接"
     },
     {
-      "source": "scripts/lib/governance/issue-registry.mjs",
-      "sourceSha256": "a578f2ab86152209a29d98b03235bb0ccdc9de3ac6ee41904d8f2fa9bd62a921",
+      "source": "scripts/lib/governance/bug-registry.mjs",
+      "sourceSha256": "6777856ebd16896ae55f6ef4e22a48e8d7986cdf417ee0f276c7869406b06ab4",
       "targets": [
-        "scripts/lib/governance/issue-registry.mjs"
+        "scripts/lib/governance/bug-registry.mjs"
       ],
       "changes": "原样提取"
     },
     {
       "source": "scripts/verify/check-branch-name.mjs",
-      "sourceSha256": "4eda93a2dec90d493990ac234f2a1191b08d167d8dd62dbc6add1d0da5b104a5",
+      "sourceSha256": "849d6e98c77911dd1fddb740c515f04bfe13d30f1ed513e388cc9336bfa314a4",
       "targets": [
         "scripts/verify/check-branch-name.mjs"
       ],
@@ -87,7 +87,7 @@
     },
     {
       "source": "tests/traceability/design-requirements.schema.json",
-      "sourceSha256": "b7581c6ba990c5813d9fe4b061cf0f1c22cba6cd4c4d9b7858595cae6b9e76f8",
+      "sourceSha256": "3015db995d8170682cbb91caa52a6bd63ffd8df495ba5ea5fd2eacadef882ed2",
       "targets": [
         "tests/traceability/design-requirements.schema.json"
       ],
@@ -95,11 +95,11 @@
     },
     {
       "source": "scripts/lib/traceability.mjs",
-      "sourceSha256": "c767baa1b4e4537477aa9271747a5f461a1c4b929d4a2db166469bfc427ca377",
+      "sourceSha256": "b20d507ee9e1a3100967d2538f069d54af74f83ca5cba394391b02c778bd4eb2",
       "targets": [
         "scripts/lib/traceability.mjs"
       ],
-      "changes": "外部Issue URL从固定来源仓库改为通用owner/repo格式；保留原追踪验证与渲染"
+      "changes": "同步BUG与01-需求与缺陷路径，外部Issue URL改通用owner/repo格式，命令改npm"
     },
     {
       "source": "scripts/verify/process-metrics.mjs",
@@ -111,7 +111,7 @@
     },
     {
       "source": "scripts/workflows/manage-loop.mjs",
-      "sourceSha256": "ea7643c19eb9c126d5824693f7465aa51b4440917505dde45d924ef1878b454b",
+      "sourceSha256": "c8abd845b8f96ccbd31b3b1b878e619af47af490452483b64f1ddbb338a77e47",
       "targets": [
         "scripts/lib/loop.mjs",
         "templates/ACL.md"
@@ -120,7 +120,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/01-认识ACDL：为什么蜂巢需要新的研发体系.md",
-      "sourceSha256": "d761bce66f8c58e744fe0a573f9e2d2b69d5f2420e512d5a2127c6b726fa4d3c",
+      "sourceSha256": "29cb66223c054c2badae47590e47ad39bd88b94f0d4234f112b074f0413530c9",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -138,7 +138,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/03-文档工程：像维护代码一样建设文档.md",
-      "sourceSha256": "e8a56bd3a4c5c0711e24ca8ea0de356a11497e59b8e39728f3a56d97d0820434",
+      "sourceSha256": "17980d9f2c985d5206e980fed62da20e3f88dcf6cb68cb408f824a4aa87b206a",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -147,7 +147,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/04-流程总览：需求怎样走完整个ACDL.md",
-      "sourceSha256": "fc41d02115319574e4dee8f39b1ed8295b0a5c77848a79ccfce349bfc21f6b15",
+      "sourceSha256": "fbf03860d558e8cfd6553a2b8757a77235ee5c930d6173ab56a91e2fd6e78b80",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -156,7 +156,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/05-需求管理：决定为什么要改变产品.md",
-      "sourceSha256": "d6a5e1a4c5145b1d31e80d132fc47fa9e904db4d2d2756c8f454b4a4b1f23a9f",
+      "sourceSha256": "730c3b0e3857d2acaab2a253e4e363f3f710bff7ba00e39fdab8077a92e1ddd1",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -174,7 +174,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/07-ACL启动：把设计拆成可以独立验证的任务.md",
-      "sourceSha256": "e6088cd1c4e00136b2970244202eaf13c08aa23670d8cd62b2408be531438ab3",
+      "sourceSha256": "e23f99e0418c02d7bd5ae9389fa494eb97fbb452b1d731b03acf3e2e98845079",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -183,7 +183,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/08-并行开发：让多个Agent在不同worktree工作.md",
-      "sourceSha256": "47181c45641bd4ba8554ee761e484dd14e528ff82ff50af5ef40fc7878d18d51",
+      "sourceSha256": "f46865e2a1e8a9a55e276addc5dcb458faeead2393a8efe524919a0baa71e761",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -192,7 +192,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/09-实施与发布：完成代码、验证并更新环境.md",
-      "sourceSha256": "fdca384d27f92322d083c4a39d92c4f470336165f40041f69b72e0c6e946ba4b",
+      "sourceSha256": "038752879a145a5ebc3ad0f32f271fd2ef71035a0024d68c1bcf66cd0803633f",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -201,7 +201,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/10-DFL与ERL：通过真实使用和独立评审发现遗漏.md",
-      "sourceSha256": "a041f208377c61062b3efc3f0cf0c2154a9f08e901f16354854bdf746288fc91",
+      "sourceSha256": "eaed965b63bb21f254eacc44d7e6017a08f8db06eb842eee8e41e70ac86de1db",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -210,7 +210,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/11-版本形成：结束Loop并冻结正式版本.md",
-      "sourceSha256": "ab7765a716165f126e9a5c2f7e6fef2ee8752c18b7be916032327c0ba8c1368d",
+      "sourceSha256": "a67d3058e5608a61b307ee8d913885c1f8aeff548fe085698e0e0cb2f344fcd1",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -219,7 +219,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/12-流程选择：不同工作从哪里开始，在哪里结束.md",
-      "sourceSha256": "144a5c7cabb8787471da71a2b5853c107e89921a91fb0bc09014e866e9efa138",
+      "sourceSha256": "ec9e8e335fbfdf2e77513cbd2d7706a1fa20704217ccd09f7655329ac1ee4b90",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -228,7 +228,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/13-附录A：ACDL术语和对象关系.md",
-      "sourceSha256": "5d301a328013f0d7f18143ef4ca3bee84d40c88fdff8f23cd7f7faed26d4a878",
+      "sourceSha256": "cd23bc7f6112918b1e697fbf430858942714e6b9825cb16901e57eded88f9050",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -237,7 +237,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/14-附录B：登记表、状态和常用命令.md",
-      "sourceSha256": "21216653f61021d1413ea915f6ad27de670706382d5ef07de71c37d36e867935",
+      "sourceSha256": "bdf5000d8a8aa941f8e21f248006cfea6eae86498aa77d3062d8fb467ca313e6",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"

@@ -12,7 +12,7 @@
 
 动手前先看当前分支、工作树、暂存区和已有差异；只暂存已确认的改动，**禁止 `git add .` / `git add -A` / `git add --all`** 吸收未知文件。同一文件混有他人修改时逐块暂存。
 
-一个最终提交只做一件事：同一行为对应的代码、测试、迁移和文档合在一起；无关修复、纯格式化或大范围移动分开提交，确保每步可理解、可回退。提交摘要默认中文，写清动作与对象（推荐 `<类型>(<范围>): <摘要>`，类型取 `feat/fix/refactor/perf/test/docs/build/ci/chore/revert`），不写“更新代码”等空话，不夸大未完成的验证或发布；关联单号用 `Refs: ISSUE-xxxxxx ACL-xxxxxx`，严禁写入任何 Secret 或敏感数据。
+一个最终提交只做一件事：同一行为对应的代码、测试、迁移和文档合在一起；无关修复、纯格式化或大范围移动分开提交，确保每步可理解、可回退。提交摘要默认中文，写清动作与对象（推荐 `<类型>(<范围>): <摘要>`，类型取 `feat/fix/refactor/perf/test/docs/build/ci/chore/revert`），不写“更新代码”等空话，不夸大未完成的验证或发布；关联单号用 `Refs: BUG-xxxxxx ACL-xxxxxx`，严禁写入任何 Secret 或敏感数据。
 
 ### 1.2分支、worktree与独立评审
 
@@ -26,7 +26,7 @@
 
 ### 1.3分支命名
 
-- 已登记一轮工作：`acl|dfl|erl|issue|req/<六位编号>-<主题>`（如 `acl/000100-branch-naming`）。
+- 已登记一轮工作：`acl|bug|dfl|erl|issue|req/<六位编号>-<主题>`（如 `acl/000100-branch-naming`、`bug/000109-retry-guard`；`issue/` 保留给直接对应外部 Issue 编号的分支）。
 - 普通维护：`fix|docs|refactor|test|build|ci|chore/<主题>`。
 - 版本/原型/备份：`release/v主.次`、`spike/<主题>`、`backup/YYYYMMDD-<主题>`。
 

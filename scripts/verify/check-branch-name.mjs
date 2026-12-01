@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const trackedWorkPattern = /^(?:acl|dfl|erl|issue|req)\/\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+const trackedWorkPattern = /^(?:acl|bug|dfl|erl|issue|req)\/\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const maintenanceBranchPattern = /^(?:fix|docs|refactor|test|build|ci|chore)\/[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const specialBranchPattern = /^(?:release\/v\d+\.\d+|spike\/[a-z0-9]+(?:-[a-z0-9]+)*|backup\/\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*)$/u;
 
@@ -18,7 +18,7 @@ export function validateBranchName(branchName) {
     return { skipped: false, branchName };
   }
   throw new Error(
-    `分支名不符合规范：${branchName}。请使用acl|dfl|erl|issue|req/六位编号-主题，普通维护使用fix|docs|refactor|test|build|ci|chore/主题，特殊分支使用release/v主版本.次版本、spike/主题、backup/YYYYMMDD-主题`,
+    `分支名不符合规范：${branchName}。请使用acl|bug|dfl|erl|issue|req/六位编号-主题，普通维护使用fix|docs|refactor|test|build|ci|chore/主题，特殊分支使用release/v主版本.次版本、spike/主题、backup/YYYYMMDD-主题`,
   );
 }
 

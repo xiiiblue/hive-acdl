@@ -20,7 +20,7 @@ function run(root, path, args = []) { return execFileSync(process.execPath, [res
 
 test('分支命名接受工作边界，拒绝无编号/无职责的分支', async t => {
   const root = fixture(t); const { validateBranchName, detectBranchName } = await mod(root, 'scripts/verify/check-branch-name.mjs');
-  for (const x of ['main', 'acl/000001-example', 'fix/example', 'release/v1.2']) assert.equal(validateBranchName(x).branchName, x);
+  for (const x of ['main', 'acl/000001-example', 'bug/000001-example', 'fix/example', 'release/v1.2']) assert.equal(validateBranchName(x).branchName, x);
   for (const x of ['agent-name', 'acl/example', 'fix/Bad Name']) assert.throws(() => validateBranchName(x));
   assert.equal(detectBranchName({ environment: { GITHUB_HEAD_REF: 'docs/example' } }), 'docs/example');
 });
@@ -40,7 +40,7 @@ test('设计追踪完整正例、生成器、摘要拒绝与人工复核门禁',
   put(root, 'tests/example.mjs', '// TRACE-REQ: SEC-001\n// TRACE-TOPIC: isolation\n');
   const manifest = { $schema: './design-requirements.schema.json', schemaVersion: 2,
     topics: [{ id: 'isolation', title: '隔离', supportingVerification: [{ method: 'test', references: ['tests/example.mjs'] }] }],
-    requirements: [{ id: 'SEC-001', source: design, definitionDigest: m.definitionDigest(block), origin: 'pre-req-process', topics: ['isolation'], directVerification: [{ method: 'test', references: ['tests/example.mjs'] }], issues: [] }] };
+    requirements: [{ id: 'SEC-001', source: design, definitionDigest: m.definitionDigest(block), origin: 'pre-req-process', topics: ['isolation'], directVerification: [{ method: 'test', references: ['tests/example.mjs'] }], bugs: [] }] };
   assert.deepEqual(m.validateTraceability(manifest, { root }), []);
   put(root, 'tests/traceability/design-requirements.json', JSON.stringify(manifest));
   run(root, 'scripts/generate/render-traceability.mjs'); run(root, 'scripts/verify/check-traceability.mjs');
@@ -51,12 +51,12 @@ test('设计追踪完整正例、生成器、摘要拒绝与人工复核门禁',
   put(root, 'tests/example.mjs', '// missing marker');
   assert.ok(m.validateTraceability(JSON.parse(readFileSync(resolve(root, 'tests/traceability/design-requirements.json'))), { root }).some(x => x.includes('TRACE-REQ')));
 });
-test('Issue与ACL必须双向链接，通用GitHub owner/repo可用', async t => {
-  const root = fixture(t); const { validateIssueAclRelations } = await mod(root, 'scripts/lib/traceability.mjs');
-  const issue = '# 问题\n下一项问题使用`ISSUE-000002`\n\n|问题编号|分类|严重级别|来源|来源编号|状态|外部Issue|处理ACL|问题摘要|\n|---|---|---|---|---|---|---|---|---|\n|ISSUE-000001|缺陷|S2|反馈|—|Ready|[#1](https://github.com/example-org/example-project/issues/1)|[`ACL-000001`](../ACL/ACL-000001-example.md)|示例|\n';
-  const loops = '|轮次|工作来源|\n|---|---|\n|`ACL-000001`|[`ISSUE-000001`](../ISSUE/README.md)|\n';
-  assert.deepEqual(validateIssueAclRelations({ issueRegistry: issue, loopRegistry: loops, aclDocuments: [] }), []);
-  assert.ok(validateIssueAclRelations({ issueRegistry: issue.replace('[`ACL-000001`](../ACL/ACL-000001-example.md)', '—'), loopRegistry: loops, aclDocuments: [] }).some(x => x.includes('反向链接')));
+test('BUG与ACL必须双向链接，通用GitHub owner/repo可用', async t => {
+  const root = fixture(t); const { validateBugAclRelations } = await mod(root, 'scripts/lib/traceability.mjs');
+  const bug = '# 缺陷\n下一项缺陷使用`BUG-000002`\n\n|缺陷编号|分类|严重级别|来源|来源编号|状态|外部Issue|处理ACL|缺陷摘要|\n|---|---|---|---|---|---|---|---|---|\n|BUG-000001|缺陷|S2|反馈|—|Ready|[#1](https://github.com/example-org/example-project/issues/1)|[`ACL-000001`](../../03-实施/ACL/ACL-000001-example.md)|示例|\n';
+  const loops = '|轮次|工作来源|\n|---|---|\n|`ACL-000001`|[`BUG-000001`](../../01-需求与缺陷/BUG/README.md)|\n';
+  assert.deepEqual(validateBugAclRelations({ bugRegistry: bug, loopRegistry: loops, aclDocuments: [] }), []);
+  assert.ok(validateBugAclRelations({ bugRegistry: bug.replace('[`ACL-000001`](../../03-实施/ACL/ACL-000001-example.md)', '—'), loopRegistry: loops, aclDocuments: [] }).some(x => x.includes('反向链接')));
 });
 test('统计保留时间缺口、首次失败结果和无样本分母', async t => {
   const root = fixture(t); const m = await mod(root, 'scripts/verify/process-metrics.mjs');

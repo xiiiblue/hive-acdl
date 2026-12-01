@@ -4,9 +4,9 @@
 
 - [AGENTS](AGENTS.md)
 - [REQ](REQ.md)
+- [BUG](BUG.md)
 - [DESIGN](DESIGN.md)
 - [ADR](ADR.md)
-- [ISSUE](ISSUE.md)
 - [ACL](ACL.md)
 - [DFL](DFL.md)
 - [ERL](ERL.md)
