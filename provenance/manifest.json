@@ -1,85 +1,53 @@
 {
   "sourceRepository": "xiiiblue/hive-os",
-  "sourceCommit": "51926b24b9607dc504c2f43cb23f933d5e407fad",
+  "sourceCommit": "eaa4f4dc55481f12804b206c62d221c7b9c8084f",
   "sourceBranch": "main",
   "sourceWorkingTree": "fixed committed Git objects only",
   "licenseFilesAtRoot": [],
   "entries": [
     {
-      "source": "docs/00-规范/STD-001-文档治理规则.md",
-      "sourceSha256": "33e174feef8d04543aa658c17f70630838c8e11f99c033eaa6e9ffcd371c4100",
+      "source": "docs/00-规范/STD-001-文档治理与写作规范.md",
+      "sourceSha256": "e0d4388fbead7e03b953d954bd01b1583964d2d1306af6b8de30521b8b5b15a5",
       "targets": [
-        "docs/00-规范/STD-001-文档治理规则.md"
+        "docs/00-规范/STD-001-文档治理与写作规范.md"
       ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置；未复制蜂巢副产物的本机目录与专用维护索引"
+      "changes": "合并原STD-001与STD-002通用规则；文档状态置为Review；追踪命令改npm；不复制HiveOS本仓私有约定"
     },
     {
-      "source": "docs/00-规范/STD-002-中文写作规范.md",
-      "sourceSha256": "1c9469ddd4f0f0d353aa5f08fd873c34d038381223e8d8d48fa89ddace45fe46",
+      "source": "docs/00-规范/STD-002-变更分级与协作流程.md",
+      "sourceSha256": "b25cb1506a9896f7bdd6739eb591ee7dbf61aec1831de8418d039b3d0f448765",
       "targets": [
-        "docs/00-规范/STD-002-中文写作规范.md"
+        "docs/00-规范/STD-002-变更分级与协作流程.md"
       ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
+      "changes": "合并原STD-003、STD-004与STD-008并新增改动分级速查与正反例；文档状态置为Review；命令改为项目配置"
     },
     {
-      "source": "docs/00-规范/STD-003-设计评审规范.md",
-      "sourceSha256": "166560136f76b5a236b91022b3e9e8922602eaa6c2f71f4bb40e757f37796fb0",
+      "source": "docs/00-规范/STD-003-代码工程与安全底线.md",
+      "sourceSha256": "71ef6da567c109d1a8d03b8546f8404a6da0460b44d2c9e467b1d2e6e8280b70",
       "targets": [
-        "docs/00-规范/STD-003-设计评审规范.md"
+        "docs/00-规范/STD-003-代码工程与安全底线.md"
       ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
+      "changes": "升级原STD-005并新增接口/数据/安全/前端编码红线；文档状态置为Review；移除HiveOS私有命名链接"
     },
     {
-      "source": "docs/00-规范/STD-004-需求流转规范.md",
-      "sourceSha256": "f065b6d8a7361575cf6a8af03c917babd3ab13b30cf9128c93ca45abaec666a7",
+      "source": "docs/00-规范/STD-004-Git协作与开发验证.md",
+      "sourceSha256": "488f6e785b7eb4b2828f73b19d2b499e4ad1019029fc41c17efa1370c7e0f08e",
       "targets": [
-        "docs/00-规范/STD-004-需求流转规范.md"
+        "docs/00-规范/STD-004-Git协作与开发验证.md"
       ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
+      "changes": "合并原STD-006与STD-007通用规则；文档状态置为Review；移除HiveOS私有双机与机台链接，本仓库命令改npm"
     },
     {
-      "source": "docs/00-规范/STD-005-工程命名规范.md",
-      "sourceSha256": "c835007f4c6ee2ba7e4311a768eb47fbef8a52e654ee1f5a7bc3f9867d802f91",
+      "source": "docs/00-规范/STD-005-版本发布规范.md",
+      "sourceSha256": "a256730cf0ba7db27392a6adb9e7e4f094fa55c072da0dde84cb7ef720d2b1c2",
       "targets": [
-        "docs/00-规范/STD-005-工程命名规范.md"
+        "docs/00-规范/STD-005-版本发布规范.md"
       ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
-    },
-    {
-      "source": "docs/00-规范/STD-006-Git协作规范.md",
-      "sourceSha256": "49e449d00bef9c731448a4f23cf0962851f53e3bba6de084b86c2853a5266c19",
-      "targets": [
-        "docs/00-规范/STD-006-Git协作规范.md"
-      ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
-    },
-    {
-      "source": "docs/00-规范/STD-008-实施流程规范.md",
-      "sourceSha256": "31ed04e2f36f73f265eaa0ff7a847fe0db6a313403dee6196983dfa2d0d396ec",
-      "targets": [
-        "docs/00-规范/STD-008-实施流程规范.md"
-      ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
-    },
-    {
-      "source": "docs/00-规范/STD-009-版本发布规范.md",
-      "sourceSha256": "575d4bfabdeaf3d3af20961e7b1da74ea5e3def61629f58948fe99c3eaa06cdc",
-      "targets": [
-        "docs/00-规范/STD-009-版本发布规范.md"
-      ],
-      "changes": "保留通用规则；移除来源历史批次、产品标识及不存在的项目链接；专属命令改为项目配置"
-    },
-    {
-      "source": "docs/00-规范/STD-007-开发验证规范.md",
-      "sourceSha256": "1a83eb7130ea970dfbfaaf31e9fca1eb3fe85c23a0acd0a3dab5c8c271fe6e18",
-      "targets": [
-        "docs/00-规范/STD-007-开发验证规范.md"
-      ],
-      "changes": "重写项目工具链、验证档位和隔离条件，排除数据库变量、开发环境与部署授权；保留按实际影响验证与macOS临时目录建议，不纳入来源部署环境"
+      "changes": "精简原STD-009通用版本与镜像发布规则；文档状态置为Review；移除不存在的私有版本总览与机台链接"
     },
     {
       "source": "scripts/lib/governance/issue-registry.mjs",
-      "sourceSha256": "fef6bef7bb6f6814b33dfc133335bcba618d212d8e4fee5a6cbd5804691bf2b4",
+      "sourceSha256": "a578f2ab86152209a29d98b03235bb0ccdc9de3ac6ee41904d8f2fa9bd62a921",
       "targets": [
         "scripts/lib/governance/issue-registry.mjs"
       ],
@@ -152,7 +120,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/01-认识ACDL：为什么蜂巢需要新的研发体系.md",
-      "sourceSha256": "dcd95d089a9f4ebd856a67e4394585f6b70c8c10d1fd07925d64f1a4a57429b2",
+      "sourceSha256": "d761bce66f8c58e744fe0a573f9e2d2b69d5f2420e512d5a2127c6b726fa4d3c",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -161,7 +129,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/02-冷启动：从想法到项目骨架.md",
-      "sourceSha256": "813ce82060f5ba2bf6583e31d8b351da8cc646975d0fe5a3e8d1a708d73d003b",
+      "sourceSha256": "98d33411f58595ec736a04cff8259643c8ea5d4e6010ea3d16f34b83d89279c8",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -170,7 +138,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/03-文档工程：像维护代码一样建设文档.md",
-      "sourceSha256": "4ad5fee7521a4dac6254dd192beac728d28037c73f974e3ac296a3c98e9c7c2f",
+      "sourceSha256": "e8a56bd3a4c5c0711e24ca8ea0de356a11497e59b8e39728f3a56d97d0820434",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -179,7 +147,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/04-流程总览：需求怎样走完整个ACDL.md",
-      "sourceSha256": "abc984dfd5825b0e64c4150b1c64a64b62ba62c12973c1f4d5741b5ad9215945",
+      "sourceSha256": "fc41d02115319574e4dee8f39b1ed8295b0a5c77848a79ccfce349bfc21f6b15",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -188,7 +156,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/05-需求管理：决定为什么要改变产品.md",
-      "sourceSha256": "3ce435f3e876a2cf27885384c46adbbdc1ea4383baae76fde4031662afe977d9",
+      "sourceSha256": "d6a5e1a4c5145b1d31e80d132fc47fa9e904db4d2d2756c8f454b4a4b1f23a9f",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -197,7 +165,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/06-产品与架构设计：共同决定系统应该怎样工作.md",
-      "sourceSha256": "d74e301acba4d48e16f63f5f300c399964e06f832b7a3030870e92fbdbed6787",
+      "sourceSha256": "0f272027b6a11b5f3d8d27e6e044c3e9255c36607c277d5fcaacfb04a8ea60dc",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -206,7 +174,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/07-ACL启动：把设计拆成可以独立验证的任务.md",
-      "sourceSha256": "6deaa326e518cff1216ea8ee2f56fa95f6adf43bacf41eb764a8e6ed5dff5ab5",
+      "sourceSha256": "e6088cd1c4e00136b2970244202eaf13c08aa23670d8cd62b2408be531438ab3",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -215,7 +183,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/08-并行开发：让多个Agent在不同worktree工作.md",
-      "sourceSha256": "a3c888930ab4dc1a212e92fe62500e7090a6d679c76ce2ef2d4368eb0b7c4bd7",
+      "sourceSha256": "47181c45641bd4ba8554ee761e484dd14e528ff82ff50af5ef40fc7878d18d51",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -224,7 +192,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/09-实施与发布：完成代码、验证并更新环境.md",
-      "sourceSha256": "ac96147a9aa7168bf6bd34b46b9dea8b84515a427f69ac5ceba4a87c650c54c2",
+      "sourceSha256": "fdca384d27f92322d083c4a39d92c4f470336165f40041f69b72e0c6e946ba4b",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -233,7 +201,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/10-DFL与ERL：通过真实使用和独立评审发现遗漏.md",
-      "sourceSha256": "a18a769ed5b0194900fd89acdb01f2ada1b00c02fce9c5b2ca6bddbc1a746873",
+      "sourceSha256": "a041f208377c61062b3efc3f0cf0c2154a9f08e901f16354854bdf746288fc91",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -242,7 +210,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/11-版本形成：结束Loop并冻结正式版本.md",
-      "sourceSha256": "c2c9904b870d369cf5436b5d3cec5bf5c3f5eb97ed3c6ac6092beab8fec60edc",
+      "sourceSha256": "ab7765a716165f126e9a5c2f7e6fef2ee8752c18b7be916032327c0ba8c1368d",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -251,7 +219,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/12-流程选择：不同工作从哪里开始，在哪里结束.md",
-      "sourceSha256": "44d1ea2227a09af4c92423b970c9935a884a914987accf39f16d216073c20921",
+      "sourceSha256": "144a5c7cabb8787471da71a2b5853c107e89921a91fb0bc09014e866e9efa138",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -260,7 +228,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/13-附录A：ACDL术语和对象关系.md",
-      "sourceSha256": "1781cf64347f643d8df92d07394654f22b7883df6f7d7afc7fb21123d20402c3",
+      "sourceSha256": "5d301a328013f0d7f18143ef4ca3bee84d40c88fdff8f23cd7f7faed26d4a878",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -269,7 +237,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/14-附录B：登记表、状态和常用命令.md",
-      "sourceSha256": "f93d42c3845a4bba1bd29e79d9a0b3795c8934c6c0b08ea8772185ecb0ba19ac",
+      "sourceSha256": "21216653f61021d1413ea915f6ad27de670706382d5ef07de71c37d36e867935",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -278,7 +246,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/15-附录C：设计要求与验证追踪.md",
-      "sourceSha256": "f4b0455c1394ba948de058100fa149c68cc304dd1b94b29945f56f2c192cb9b4",
+      "sourceSha256": "d5e8abd768b0a42678ba61e04c4dd8270f162edca19101170f9d69cc1095651d",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -287,7 +255,7 @@
     },
     {
       "source": "docs/11-手册/02-研发流程手册/README.md",
-      "sourceSha256": "dc65dc8e266f08a4425d1e0c7c051d58fc45a0745189249a86e69315fc116455",
+      "sourceSha256": "b9497eed80a1b8d1eb0bbe20addc284ac82697781c23864fef685f18fb6cd86c",
       "targets": [
         "docs/02-协作指南.md",
         "docs/03-工具与命令.md"
@@ -296,7 +264,7 @@
     },
     {
       "source": "AGENTS.md",
-      "sourceSha256": "7539d86b6d4163802ffc3f4fa89f91d7489fe9b2bb209b3991eeb42db2acd3e5",
+      "sourceSha256": "18ee2d4bb0e60e126c78607d5b4d8827d24ca9a422db73f7646843c91cc6e7b3",
       "targets": [
         "AGENTS.md",
         "templates/AGENTS.md"
@@ -305,15 +273,15 @@
     },
     {
       "source": ".github/pull_request_template.md",
-      "sourceSha256": "17fa38d8e28ad059e56efc5bcf94055aa8fd3dda2fbfd9d6f408d4b1f8856f4e",
+      "sourceSha256": "2078607bf99ba6ac61c533ec4ebd7675d1a6da6f34e64a8e24a263a3e0bd7c89",
       "targets": [
         "templates/PULL_REQUEST.md"
       ],
       "changes": "提炼问题、变化、验证和未完成范围"
     }
   ],
-  "previousSourceCommit": "a3e7c38a12b26c2b19a8a687c169c778e1bbe4f6",
-  "reviewedOn": "2026-10-20",
+  "previousSourceCommit": "51926b24b9607dc504c2f43cb23f933d5e407fad",
+  "reviewedOn": "2026-12-01",
   "localAdditions": {
     "scripts/demo.mjs": "本仓库新建的非空教学示例生成器，非来源同名工具",
     "docs/01-快速开始.md": "面向公开使用者的入门教程",
