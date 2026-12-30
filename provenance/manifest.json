@@ -1,17 +1,17 @@
 {
   "sourceRepository": "xiiiblue/hive-os",
-  "sourceCommit": "8fca7bb4851924142dda8dfd83bfda3fa604889b",
+  "sourceCommit": "7451170c2eac69f073f421c92eb42665ef35059a",
   "sourceBranch": "main",
   "sourceWorkingTree": "fixed committed Git objects only",
   "licenseFilesAtRoot": [],
   "entries": [
     {
       "source": "docs/00-规范/STD-001-文档治理与写作规范.md",
-      "sourceSha256": "8d04f5f7ccfa2c88bf129f7bef4ae384ac426731f2388bfd901478c285d28176",
+      "sourceSha256": "98f453014617329a08411712dab103ad95f8acfa358b94aa64e3d054d9319745",
       "targets": [
         "docs/00-规范/STD-001-文档治理与写作规范.md"
       ],
-      "changes": "合并原STD-001与STD-002通用规则；文档状态置为Review；追踪命令改npm；不复制HiveOS本仓私有约定"
+      "changes": "同步05-环境定位与实机档案分离说明；文档状态置为Review；追踪命令改npm；不复制HiveOS本仓私有约定"
     },
     {
       "source": "docs/00-规范/STD-002-变更分级与协作流程.md",
@@ -23,19 +23,19 @@
     },
     {
       "source": "docs/00-规范/STD-003-代码工程与安全底线.md",
-      "sourceSha256": "71ef6da567c109d1a8d03b8546f8404a6da0460b44d2c9e467b1d2e6e8280b70",
+      "sourceSha256": "1b4f7d794e02e9dcfadab8b21949861d2f68582ff0d7692fde0303781b868a0d",
       "targets": [
         "docs/00-规范/STD-003-代码工程与安全底线.md"
       ],
-      "changes": "升级原STD-005并新增接口/数据/安全/前端编码红线；文档状态置为Review；移除HiveOS私有命名链接"
+      "changes": "同步数据库迁移兼容与回退说明；文档状态置为Review；移除HiveOS私有命名链接"
     },
     {
       "source": "docs/00-规范/STD-004-Git协作与开发验证.md",
-      "sourceSha256": "edd736d0b3043c968b8a681cd16f0c06c94c4fc5b0ca1062f4d0184c9868ebe0",
+      "sourceSha256": "07cc524856d823775556a526c91eacb3845fa1f18d4d017780b26487758364bf",
       "targets": [
         "docs/00-规范/STD-004-Git协作与开发验证.md"
       ],
-      "changes": "合并原STD-006与STD-007通用规则；文档状态置为Review；移除HiveOS私有双机与机台链接，本仓库命令改npm"
+      "changes": "同步极简两档验证与禁止跨提交组合结果规则；文档状态置为Review；移除HiveOS私有双机与机台链接，本仓库命令改npm"
     },
     {
       "source": "docs/00-规范/STD-005-版本发布规范.md",
@@ -280,8 +280,8 @@
       "changes": "提炼问题、变化、验证和未完成范围"
     }
   ],
-  "previousSourceCommit": "51926b24b9607dc504c2f43cb23f933d5e407fad",
-  "reviewedOn": "2026-12-01",
+  "previousSourceCommit": "8fca7bb4851924142dda8dfd83bfda3fa604889b",
+  "reviewedOn": "2026-12-30",
   "localAdditions": {
     "scripts/demo.mjs": "本仓库新建的非空教学示例生成器，非来源同名工具",
     "docs/01-快速开始.md": "面向公开使用者的入门教程",
